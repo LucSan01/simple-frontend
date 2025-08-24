@@ -1,18 +1,19 @@
-// import Image from "next/image";
-import { useState, useEffect } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [message, setMessage] = useState("Loading...");
 
   useEffect(() => {
-    fetch("https://simple-ltu6.onrender.com/api/message")
+    fetch("http://localhost:5000/api/message")
       .then((res) => res.json())
-      .then((data) => setMessage(data.message)).catch(err=>{
+      .then((data) => setMessage(data.message))
+      .catch((err) => {
         console.error(err);
-        setMessage('Error fetching message')
-        
+        setMessage("Error fetching message");
       });
-  });
+  }, []);
   return (
     <div>
       <h1>Welcome to my simple web app</h1>
